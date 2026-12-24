@@ -105,3 +105,7 @@ Les personnes marquées `"vivant": true` sont masquées par défaut. Ne publiez 
 ## Contribuer
 
 Une source morte, un département à ajouter, une leçon apprise : ouvrez une issue ou une pull request, **sans donnée personnelle réelle**.
+
+## Licence
+
+[MIT](LICENSE).
