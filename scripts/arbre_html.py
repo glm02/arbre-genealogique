@@ -229,7 +229,7 @@ class Arbre:
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex">'
             '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:">'
-            f"<title>{titre}</title><style>{CSS}{CSS_GREC if self.theme == "grec" else ""}</style></head><body>"
+            f"<title>{titre}</title><style>{CSS}{CSS_GREC if self.theme == 'grec' else ''}</style></head><body>"
             f'<header><h1>{titre}</h1>{note}<div class="legende">{legende}</div></header>'
             f"<main>{''.join(sections) or '<p>Aucune personne.</p>'}</main>"
             "<footer>Un fait sans acte vu n'est pas prouvé.</footer></body></html>\n"
