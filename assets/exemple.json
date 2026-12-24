@@ -1,0 +1,72 @@
+{
+  "titre": "Famille Vireloup (exemple fictif)",
+  "note": "Toutes les personnes, tous les lieux et toutes les sources de cet exemple sont inventés.",
+  "racines": ["enfant"],
+  "personnes": [
+    {
+      "id": "enfant",
+      "prenoms": "Camomille",
+      "nom": "Vireloup",
+      "vivant": true,
+      "pere": "pere",
+      "mere": "mere",
+      "statut": "prouve",
+      "statut_pere": "prouve",
+      "statut_mere": "prouve",
+      "sources": [{ "libelle": "Livret de famille fictif" }]
+    },
+    {
+      "id": "pere",
+      "prenoms": "Barnabé Octave",
+      "nom": "Vireloup",
+      "naissance": { "date": "3 mai 1931", "lieu": "Valbrume-les-Étangs (fictif)" },
+      "mariages": [{ "avec": "mere", "date": "12 juin 1958", "lieu": "Roquenuage (fictif)" }],
+      "deces": { "date": "8 janvier 2004", "lieu": "Roquenuage (fictif)" },
+      "pere": "gp",
+      "mere": "gm",
+      "statut": "prouve",
+      "statut_pere": "prouve",
+      "statut_mere": "prouve",
+      "sources": [
+        { "libelle": "Acte de naissance n° 14 (fictif)", "url": "https://example.org/acte-14", "detail": "Valbrume-les-Étangs, 1931" }
+      ]
+    },
+    {
+      "id": "mere",
+      "prenoms": "Perpétue",
+      "nom": "Tamarelle",
+      "naissance": { "date": "vers 1936", "lieu": "Roquenuage (fictif)" },
+      "mariages": [{ "avec": "pere", "date": "12 juin 1958", "lieu": "Roquenuage (fictif)" }],
+      "statut": "a_confirmer",
+      "note": "Naissance déduite de l'âge au mariage.",
+      "sources": [{ "libelle": "Table décennale des mariages (fictive)" }]
+    },
+    {
+      "id": "gp",
+      "prenoms": "Anatole",
+      "nom": "Vireloup",
+      "variantes": ["Virloup", "Vire-Loup"],
+      "naissance": { "date": "1899", "lieu": "Valbrume-les-Étangs (fictif)" },
+      "deces": { "date": "1972", "lieu": "Valbrume-les-Étangs (fictif)" },
+      "pere": "agp",
+      "statut": "prouve",
+      "statut_pere": "hypothese",
+      "sources": [{ "libelle": "Acte de mariage n° 3 (fictif)", "detail": "1928" }]
+    },
+    {
+      "id": "gm",
+      "prenoms": "Églantine",
+      "nom": "Brassecourt",
+      "naissance": { "date": "2 février 1904", "lieu": "Pont-Lanterne (fictif)" },
+      "statut": "a_confirmer",
+      "sources": [{ "libelle": "Recensement 1936 (fictif)" }]
+    },
+    {
+      "id": "agp",
+      "prenoms": "Fulgence",
+      "nom": "Vireloup",
+      "statut": "hypothese",
+      "note": "Même nom et même commune : aucun acte ne le relie encore à Anatole."
+    }
+  ]
+}
