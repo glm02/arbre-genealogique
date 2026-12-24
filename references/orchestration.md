@@ -51,7 +51,8 @@ Un rapport est une piste, même quand il dit « prouvé ».
 - **Capture coupée** : une marge ou une moitié de page ne prouve que ce qu'on y voit.
 - **Lecture** : relire soi-même dates, mois, chiffres et noms. Les confusions les plus courantes : mars et avril, 1 et 7, u et n, numéro d'acte et numéro de page.
 - **Conclusion trop large** : « la lignée est prouvée » peut vouloir dire que A, B et C le sont, mais pas le lien entre C et votre grand-parent. Vérifier chaque maillon séparément.
-- **Homonymes** : même nom, même ville, bonne époque ne font pas une filiation.
+- **Homonymes** : même nom, même ville, bonne époque ne font pas une filiation. Exiger la phrase de l'acte qui relie la personne à son enfant, puis vérifier les âges (`scripts/trous.py`).
+- **Objectif chiffré** (« 200 noms ») : à ne pas donner à un agent ; il recopie des arbres et prend des homonymes.
 - **Contradiction** avec un acte déjà lu : le dire à l'agent, avec la référence, et lui faire revérifier.
 
 ## Lire une image ou un PDF

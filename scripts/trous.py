@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Liste ce qui manque ou reste à prouver dans un arbre JSON, du plus proche au plus lointain."""
+"""Signale les âges impossibles puis liste ce qui manque dans un arbre JSON, du plus proche au plus lointain."""
 
 import argparse
 import json
+import re
 import sys
 
 ROLES = (("pere", "père inconnu", "statut_pere"), ("mere", "mère inconnue", "statut_mere"))
@@ -52,6 +53,37 @@ def trous(donnees):
     return resultat
 
 
+def annee(personne, evenement):
+    trouve = re.search(r"\b(1[0-9]{3}|20[0-9]{2})\b", str((personne.get(evenement) or {}).get("date", "")))
+    return int(trouve.group(1)) if trouve else None
+
+
+def incoherences(donnees):
+    personnes = {str(p["id"]): p for p in donnees.get("personnes", [])}
+    alertes = []
+    for enfant in personnes.values():
+        ne = annee(enfant, "naissance")
+        mort = annee(enfant, "deces")
+        if ne and mort and not 0 <= mort - ne <= 105:
+            alertes.append(f"{nom(enfant)} : mort à {mort - ne} ans")
+        for mariage in enfant.get("mariages") or []:
+            quand = annee({"m": mariage}, "m")
+            if ne and quand and quand - ne < 15:
+                alertes.append(f"{nom(enfant)} : mariage à {quand - ne} ans")
+            if mort and quand and quand > mort:
+                alertes.append(f"{nom(enfant)} : mariage après son décès")
+        for champ, mini, maxi, delai in (("pere", 16, 65, 1), ("mere", 15, 50, 0)):
+            parent = personnes.get(str(enfant.get(champ) or ""))
+            if not parent or not ne:
+                continue
+            debut, fin = annee(parent, "naissance"), annee(parent, "deces")
+            if debut and not mini <= ne - debut <= maxi:
+                alertes.append(f"{nom(parent)} : {ne - debut} ans à la naissance de {nom(enfant)}")
+            if fin and ne > fin + delai:
+                alertes.append(f"{nom(parent)} : mort avant la naissance de {nom(enfant)}")
+    return alertes
+
+
 def main():
     analyse = argparse.ArgumentParser(description=__doc__)
     analyse.add_argument("donnees", help="fichier JSON, même format que arbre_html.py")
@@ -59,9 +91,12 @@ def main():
     args = analyse.parse_args()
     try:
         with open(args.donnees, encoding="utf-8") as fichier:
-            liste = trous(json.load(fichier))
+            donnees = json.load(fichier)
+        liste = trous(donnees)
     except (OSError, ValueError, KeyError) as erreur:
         sys.exit(f"Erreur : {erreur}")
+    for alerte in incoherences(donnees):
+        print(f"! homonyme possible ou date fausse : {alerte}")
     if not liste:
         print("Aucun trou repéré.")
         return

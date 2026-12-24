@@ -64,6 +64,20 @@ Chaque fait (date, lieu, lien de parenté) porte sa source : nature du document,
 - Deux sources qui se contredisent : noter les deux, ne pas trancher sans acte.
 - Recherche vide : noter où, quelles années et quelles orthographes ont été essayées. « Pas trouvé » n'est pas « n'existe pas ».
 
+### Homonymes : ne jamais rattacher sur un nom
+
+Le même nom, la même commune et la bonne époque désignent souvent un cousin. Avant de rattacher un acte à une personne :
+
+1. **Fiche d'identité** : noter ce qu'on sait déjà d'elle (tous les prénoms, parents, conjoint, métier, domicile, signature).
+2. **Deux concordances indépendantes du nom**, dont un proche nommé (parent, conjoint, enfant). Sinon : « hypothèse », lien en pointillé.
+3. **Âges** (mère de 15 à 50 ans à la naissance, père de 16 à 65, personne ne signe après sa mort). Un âge hors limites fait chercher l'homonyme, pas l'exception.
+4. **Fratrie et cousins** : lire les tables sur au moins dix ans avant et après. Deux enfants du même prénom : chercher le décès de l'aîné.
+5. **Une version change** (autres parents, autre année) : tout repasse « à confirmer » jusqu'à la lecture de la pièce. Noter les deux versions.
+6. **Arbres en ligne** : une piste, rangée à part, jamais dans l'arbre.
+7. **Pas d'objectif de nombre** (« trouver 200 ancêtres ») : il pousse aux homonymes. Fixer une question précise par maillon.
+
+`python3 scripts/trous.py arbre.json` signale les âges impossibles ; il ne prouve pas que le reste est juste.
+
 ## 4. Lire les images d'actes
 
 1. Repérer l'acte par son numéro et la mention en marge ; vérifier s'il continue sur la page suivante.
