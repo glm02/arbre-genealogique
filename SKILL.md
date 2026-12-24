@@ -9,7 +9,9 @@ Règle qui prime sur tout : **rien n'est inventé**. Un trou dans l'arbre s'écr
 
 Fichiers utiles (chemins relatifs au dossier du skill) :
 
-- `references/sources.md` : sites, API et données ouvertes, avec ce qui a été vérifié ou non.
+- `references/aiguillage.md` : **à lire avant de chercher** : quelle question, quelle source, délais de communicabilité, leçons de terrain.
+- `references/sources.md` : sources gratuites (sites, API, données ouvertes) et accès possible pour un agent.
+- `references/departements.md` : archives en ligne de chaque département et de l'outre-mer.
 - `scripts/insee.py` : recherche dans les décès INSEE.
 - `scripts/dossier.py` : range la recherche dans un dossier (fiches, faits marquants, journal).
 - `scripts/trous.py` : liste ce qui manque ou reste à prouver.
@@ -153,7 +155,7 @@ Un homonyme au monument aux morts n'est pas un ancêtre : vérifier date et lieu
 
 ## 7. Sites protégés contre les robots
 
-- **Ne jamais contourner** un captcha, une erreur 403, une limite de débit ou une protection anti-robot : pas de faux User-Agent, de proxy, de résolveur de captcha ni d'aspiration d'images.
+- **Ne jamais contourner** un captcha, une erreur 403, une limite de débit, un refus dans `robots.txt` ou une protection anti-robot : pas de faux User-Agent, de proxy, de résolveur de captcha ni d'aspiration d'images.
 - Respecter les conditions d'utilisation de chaque site. Certains interdisent tout outil d'accès automatique (Geneanet, par exemple) : sur ceux-là, aucun assistant ne navigue à la place de l'utilisateur.
 - Quand un site bloque ou affiche un captcha, l'utilisateur ouvre la page dans son propre navigateur et fait l'étape à la main.
 - Un assistant de navigation (Claude in Chrome, ou un autre comme Muse) peut aider dans la session de l'utilisateur **uniquement si les conditions du site le permettent** ; en cas de doute, ne pas l'utiliser. Le captcha est toujours résolu par l'humain.

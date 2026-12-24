@@ -46,6 +46,10 @@ ma-famille/
   journal.md          ce qui a été cherché, même sans résultat
 ```
 
+## Où il cherche
+
+Sources gratuites : archives des 101 départements et de l'outre-mer, décès INSEE, militaire, naturalisations, presse, pays voisins. Pour chacune, le skill note si un agent peut y aller ou si c'est à vous d'ouvrir la page : voir [l'aiguillage](references/aiguillage.md), [les sources](references/sources.md) et [les départements](references/departements.md).
+
 ## Les statuts
 
 | Statut | Sens |
@@ -89,7 +93,9 @@ La méthode complète, avec le modèle de consigne : [references/orchestration.m
 | Fichier | Rôle |
 | --- | --- |
 | `SKILL.md` | méthode et règles de preuve |
-| `references/sources.md` | sites, API et données ouvertes, avec la date du contrôle |
+| `references/aiguillage.md` | quelle question, quelle source, délais légaux, leçons de terrain |
+| `references/sources.md` | sources gratuites et accès possible pour un agent, avec la date du contrôle |
+| `references/departements.md` | les archives en ligne des 101 départements et de l'outre-mer |
 | `references/orchestration.md` | répartir le travail entre plusieurs IA |
 | `scripts/insee.py` | décès INSEE (matchID) |
 | `scripts/dossier.py` | dossier de recherche : fiches, faits marquants, journal |
