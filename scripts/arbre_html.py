@@ -60,26 +60,22 @@ header,main,footer{padding:16px}
 
 MEANDRE = (
     "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E"
-    "%3Cpath d='M0 34H34V6H8V26H26V14H17V19M34 34H40' fill='none' stroke='%23d9b877' stroke-width='4.5'/%3E%3C/svg%3E\")"
+    "%3Cpath d='M0 34H34V6H8V26H26V14H17V19M34 34H40' fill='none' stroke='%239fbbd8' stroke-width='4.5'/%3E%3C/svg%3E\")"
 )
 
 CSS_GREC = """
-body{background:#0b2a6b;color:#f6ead0;font-family:P052,Palatino,"Palatino Linotype",serif}
-body::before,body::after{content:"";display:block;height:52px;background:#05163f MEANDRE repeat-x 0 6px}
+body{background:#fff;color:#10263f;font-family:P052,Palatino,"Palatino Linotype",serif}
+body::before,body::after{content:"";display:block;height:40px;background:MEANDRE repeat-x}
 header{text-align:center}
 h1,h2,.carte h3{text-transform:uppercase;letter-spacing:.08em}
-h1{font-size:2.2rem}
-header p,footer{color:#f6ead0;text-align:center}
+h1{font-size:2rem}
+header p,footer{color:#4d6a88;text-align:center}
 .legende{justify-content:center}
-.carte,.renvoi{background:#f6ead0;color:#0b1c44;border:1px solid #f6ead0;border-radius:2px;outline:1px solid #b08a45;outline-offset:-6px;padding:16px 18px}
-.carte.hypothese{border:2px dashed #8d1f17;outline-style:dashed}
-.role{color:#8d1f17}
-a{color:#12448f}
-.pastille{border-radius:2px;background:#fff}
-.pastille.prouve{color:#1d4a27;background:#fff}
-.pastille.a_confirmer{color:#6b3d00;background:#f2c879}
-.pastille.hypothese{color:#8d1f17;background:#fff}
-.parents::before,.branche::before,.branche::after{border-color:#d9b877;border-width:3px}
+.carte,.renvoi{background:#fff;border:1px solid #c5d5e6;border-top:3px solid #7ea3c8;border-radius:2px}
+.carte.hypothese{border-style:dashed}
+.role{color:#4d6a88}
+.pastille{border-radius:2px}
+.parents::before,.branche::before,.branche::after{border-color:#9fbbd8}
 @media (max-width:900px){h1{font-size:1.4rem}}
 """.replace("MEANDRE", MEANDRE)
 

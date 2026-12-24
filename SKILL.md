@@ -104,7 +104,7 @@ Laisser les crochets à remplir : ne pas saisir l'identité de l'utilisateur san
 ### En HTML
 
 ```bash
-python3 scripts/arbre_html.py arbre.json -o arbre.html   # --theme grec : bleu et marbre, style grec
+python3 scripts/arbre_html.py arbre.json -o arbre.html   # --theme grec : sobre, blanc et bleu, frise grecque
 ```
 
 Format des données : voir `assets/exemple.json` (données fictives). Les personnes marquées `"vivant": true` sont masquées par défaut (`--inclure-vivants` seulement avec leur accord). Vérifier le rendu sur ordinateur et téléphone.
