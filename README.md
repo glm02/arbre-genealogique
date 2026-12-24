@@ -1,8 +1,12 @@
+![Arbre généalogique, skill pour Claude Code](docs/banniere.png)
+
 # Skill « arbre-genealogique »
 
 Un skill pour Claude Code qui construit un arbre généalogique **prouvé, source par source** (France, outre-mer compris). Il cherche, lit les actes, dit ce qui est sûr et ce qui ne l'est pas, et sort l'arbre en HTML ou dans Figma.
 
-![Aperçu de l'arbre HTML, noms inventés](docs/apercu.png)
+## L'arbre produit
+
+![Arbre HTML au thème grec, noms inventés](docs/apercu.png)
 
 > Tous les noms, lieux et actes montrés ici sont inventés.
 
@@ -48,6 +52,7 @@ Autres demandes qui marchent :
 ```bash
 python3 scripts/insee.py Curie Marie
 python3 scripts/arbre_html.py assets/exemple.json -o arbre.html
+python3 scripts/arbre_html.py assets/exemple.json --theme grec -o arbre.html
 python3 scripts/trous.py assets/exemple.json
 ```
 
@@ -60,16 +65,7 @@ Sortie de `trous.py` sur l'exemple fictif (extrait) :
 
 ## Aiguiller l'IA sur les recherches
 
-```mermaid
-flowchart LR
-  A[Lister les trous] --> B[Une question précise par agent]
-  B --> C[Rapport + captures entières]
-  C --> D{Pièce lue<br>et concordante ?}
-  D -- oui --> E[Dans l'arbre, avec la source]
-  D -- non --> F[Noté au journal]
-  E --> A
-  F --> B
-```
+![La phalange des recherches : stratège, éclaireur, butin, juge](docs/orchestration.png)
 
 1. **Celui qui cherche n'est pas celui qui valide.**
 2. **Une question précise**, avec ce qu'on sait, les variantes, où chercher et quand s'arrêter.

@@ -58,13 +58,39 @@ header,main,footer{padding:16px}
 @media print{body{background:#fff}.defile{overflow:visible}}
 """
 
+MEANDRE = (
+    "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E"
+    "%3Cpath d='M0 34H34V6H8V26H26V14H17V19M34 34H40' fill='none' stroke='%23d98243' stroke-width='4.5'/%3E%3C/svg%3E\")"
+)
+
+CSS_GREC = """
+body{background:#c06428;color:#15100d;font-family:P052,Palatino,"Palatino Linotype",serif}
+body::before,body::after{content:"";display:block;height:52px;background:#15100d MEANDRE repeat-x 0 6px}
+header{text-align:center}
+h1,h2,.carte h3{text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:2.2rem}
+header p,footer{color:#15100d;text-align:center}
+.legende{justify-content:center}
+.carte,.renvoi{background:#15100d;color:#f2e3c6;border:1px solid #15100d;border-radius:2px;outline:1px solid #d98243;outline-offset:-6px;padding:16px 18px}
+.carte.hypothese{border:2px dashed #15100d;outline-style:dashed}
+.role{color:#e59a5c}
+a{color:#f0b27c}
+.pastille{border-radius:2px;background:#f2e3c6}
+.pastille.prouve{color:#1d4a27;background:#f2e3c6}
+.pastille.a_confirmer{color:#6b3d00;background:#f2c879}
+.pastille.hypothese{color:#7d241b;background:#f2e3c6}
+.parents::before,.branche::before,.branche::after{border-color:#15100d;border-width:3px}
+@media (max-width:900px){h1{font-size:1.4rem}}
+""".replace("MEANDRE", MEANDRE)
+
 
 def texte(valeur):
     return escape(str(valeur), quote=True)
 
 
 class Arbre:
-    def __init__(self, donnees, inclure_vivants=False):
+    def __init__(self, donnees, inclure_vivants=False, theme="clair"):
+        self.theme = theme
         self.donnees = donnees
         self.inclure_vivants = inclure_vivants
         self.avertissements = []
@@ -206,8 +232,8 @@ class Arbre:
             '<!DOCTYPE html>\n<html lang="fr"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             '<meta name="robots" content="noindex">'
-            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">'
-            f"<title>{titre}</title><style>{CSS}</style></head><body>"
+            '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:">'
+            f"<title>{titre}</title><style>{CSS}{CSS_GREC if self.theme == "grec" else ""}</style></head><body>"
             f'<header><h1>{titre}</h1>{note}<div class="legende">{legende}</div></header>'
             f"<main>{''.join(sections) or '<p>Aucune personne.</p>'}</main>"
             "<footer>Un fait sans acte vu n'est pas prouvé.</footer></body></html>\n"
@@ -219,10 +245,11 @@ def main():
     analyse.add_argument("donnees", help="fichier JSON")
     analyse.add_argument("-o", "--sortie", default="arbre.html")
     analyse.add_argument("--inclure-vivants", action="store_true", help="seulement avec leur accord")
+    analyse.add_argument("--theme", choices=("clair", "grec"), default="clair")
     args = analyse.parse_args()
     try:
         with open(args.donnees, encoding="utf-8") as fichier:
-            arbre = Arbre(json.load(fichier), args.inclure_vivants)
+            arbre = Arbre(json.load(fichier), args.inclure_vivants, args.theme)
         page = arbre.page()
     except (OSError, ValueError) as erreur:
         sys.exit(f"Erreur : {erreur}")
