@@ -39,6 +39,19 @@ Autres demandes qui marchent :
 | « Écris à la mairie » | modèle de demande d'acte, que vous envoyez vous-même |
 | « Mets l'arbre en HTML » ou « dans Figma » | page autonome ou planches par branche |
 
+## Anciens combattants et faits marquants
+
+Il ne s'arrête pas aux dates : service militaire, morts pour la France, distinctions, métiers, déménagements. Tout est rangé dans un dossier chez vous :
+
+```text
+ma-famille/
+  personnes/          une fiche par ancêtre
+  faits-marquants.md  les combattants, les métiers, les voyages
+  actes/              vos images et PDF
+  rapports/           ce que les agents ont rapporté
+  journal.md          ce qui a été cherché, même sans résultat
+```
+
 ## Les statuts
 
 | Statut | Sens |
@@ -54,6 +67,7 @@ python3 scripts/insee.py Curie Marie
 python3 scripts/arbre_html.py assets/exemple.json -o arbre.html
 python3 scripts/arbre_html.py assets/exemple.json --theme grec -o arbre.html
 python3 scripts/trous.py assets/exemple.json
+python3 scripts/dossier.py assets/exemple.json -o ma-famille
 ```
 
 Sortie de `trous.py` sur l'exemple fictif (extrait) :
@@ -84,6 +98,7 @@ La méthode complète, avec le modèle de consigne : [references/orchestration.m
 | `references/sources.md` | sites, API et données ouvertes, avec la date du contrôle |
 | `references/orchestration.md` | répartir le travail entre plusieurs IA |
 | `scripts/insee.py` | décès INSEE (matchID) |
+| `scripts/dossier.py` | dossier de recherche : fiches, faits marquants, journal |
 | `scripts/trous.py` | ce qui manque ou reste à prouver |
 | `scripts/arbre_html.py` | arbre HTML depuis un JSON |
 | `assets/exemple.json` | format des données (fictif) |

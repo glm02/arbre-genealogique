@@ -46,6 +46,10 @@
       "prenoms": "Anatole",
       "nom": "Vireloup",
       "variantes": ["Virloup", "Vire-Loup"],
+      "faits": [
+        { "type": "militaire", "texte": "Classe 1919, matricule 204 (fictif)", "statut": "prouve", "source": "Registre matricule fictif" },
+        { "type": "metier", "texte": "Tonnelier", "statut": "a_confirmer", "source": "Recensement 1936 (fictif)" }
+      ],
       "naissance": { "date": "1899", "lieu": "Valbrume-les-Étangs (fictif)" },
       "deces": { "date": "1972", "lieu": "Valbrume-les-Étangs (fictif)" },
       "pere": "agp",

@@ -11,6 +11,7 @@ Fichiers utiles (chemins relatifs au dossier du skill) :
 
 - `references/sources.md` : sites, API et données ouvertes, avec ce qui a été vérifié ou non.
 - `scripts/insee.py` : recherche dans les décès INSEE.
+- `scripts/dossier.py` : range la recherche dans un dossier (fiches, faits marquants, journal).
 - `scripts/trous.py` : liste ce qui manque ou reste à prouver.
 - `references/orchestration.md` : à lire avant de déléguer des recherches à d'autres agents ou à un assistant de navigation.
 - `scripts/arbre_html.py` et `assets/exemple.json` : arbre en page HTML autonome.
@@ -117,6 +118,38 @@ Avec le connecteur MCP Figma, **charger d'abord son skill `figma-use`** (et `fig
 - Statut écrit en toutes lettres sur la carte (pas seulement une couleur) ; lien hypothétique en pointillé.
 - Une page « Actes » : pour chaque acte, l'image, la zone utile surlignée, sa transcription à côté, la source.
 - Contrôler chaque planche par une capture avant de la montrer.
+
+## Dossier de recherche (toujours)
+
+Dès le début, tout ce qui est trouvé est rangé dans un dossier chez l'utilisateur, pas seulement dit dans la conversation :
+
+```bash
+python3 scripts/dossier.py arbre.json -o ma-famille
+```
+
+| Élément | Contenu |
+| --- | --- |
+| `personnes/` | une fiche par personne : dates, parents, faits marquants, sources |
+| `faits-marquants.md` | ce qui ressort de la famille, classé |
+| `actes/` | chaque image ou PDF reçu, nommé `AAAA-type-nom-commune` |
+| `rapports/` | les rapports des agents, tels quels |
+| `journal.md` | chaque recherche, y compris vide |
+
+Ranger chaque pièce dès réception, puis relancer le script : les fiches sont régénérées depuis `arbre.json` (ne pas les éditer à la main) ; `journal.md` n'est jamais écrasé. Le dossier contient des données personnelles : son `.gitignore` exclut tout.
+
+## Faire ressortir ce qui compte
+
+Pour chaque ancêtre, chercher aussi ce qui le raconte et l'ajouter dans `faits` (`type`, `texte`, `statut`, `source`) :
+
+| `type` | Où chercher |
+| --- | --- |
+| `militaire` | registres matricules (classe = année des 20 ans), Mémoire des hommes pour les morts pour la France, journaux des unités, MémorialGenWeb |
+| `distinction` | base Léonore (Légion d'honneur) |
+| `metier` | actes, recensements, matricule |
+| `migration` | lieux successifs des actes, listes d'arrivée |
+| `autre` | presse ancienne, successions |
+
+Un homonyme au monument aux morts n'est pas un ancêtre : vérifier date et lieu de naissance. En fin de recherche, présenter les faits marquants d'abord, avec leur statut.
 
 ## 7. Sites protégés contre les robots
 
