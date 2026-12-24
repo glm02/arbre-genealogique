@@ -1,22 +1,107 @@
 # Skill « arbre-genealogique »
 
-![Aperçu (noms fictifs)](docs/apercu.png)
+Un skill pour Claude Code qui construit un arbre généalogique **prouvé, source par source** (France, outre-mer compris). Il cherche, lit les actes, dit ce qui est sûr et ce qui ne l'est pas, et sort l'arbre en HTML ou dans Figma.
 
-Skill pour Claude Code : construire un arbre généalogique prouvé, source par source (France, outre-mer compris), avec sortie Figma ou HTML.
+![Aperçu de l'arbre HTML, noms inventés](docs/apercu.png)
+
+> Tous les noms, lieux et actes montrés ici sont inventés.
 
 ## Installation
 
 ```bash
-git clone <adresse-de-ce-dépôt> ~/.claude/skills/arbre-genealogique
+git clone https://github.com/glm02/arbre-genealogique ~/.claude/skills/arbre-genealogique
 ```
+
+Il faut Python 3 pour les scripts. Figma est facultatif (connecteur MCP Figma).
+
+## Premiers pas
+
+Dans Claude Code, dites simplement ce que vous savez :
+
+```text
+Aide-moi à faire mon arbre généalogique. Mon arrière-grand-père s'appelait
+Anatole Vireloup, né vers 1899 du côté de Valbrume. Il s'est marié avec une
+Églantine. Je n'ai que ça.
+```
+
+Autres demandes qui marchent :
+
+| Vous demandez | Il fait |
+| --- | --- |
+| « Lis cet acte » (avec une photo) | transcription fidèle, `[illisible]` plutôt qu'une devinette |
+| « Retrouve le décès d'Untel depuis 1970 » | recherche dans les décès INSEE |
+| « Qu'est-ce qui manque dans mon arbre ? » | liste des trous, les plus proches d'abord |
+| « Lance des agents sur les branches paternelles » | une consigne précise par agent, puis contrôle des pièces |
+| « Écris à la mairie » | modèle de demande d'acte, que vous envoyez vous-même |
+| « Mets l'arbre en HTML » ou « dans Figma » | page autonome ou planches par branche |
+
+## Les statuts
+
+| Statut | Sens |
+| --- | --- |
+| **prouvé** | un acte original a été vu et lu, et il affirme le fait |
+| **à confirmer** | index, base, arbre d'un tiers, lecture incertaine |
+| **hypothèse** | déduction, homonymie, âges compatibles, tradition familiale |
+
+## Exemples de commandes
+
+```bash
+python3 scripts/insee.py Curie Marie
+python3 scripts/arbre_html.py assets/exemple.json -o arbre.html
+python3 scripts/trous.py assets/exemple.json
+```
+
+Sortie de `trous.py` sur l'exemple fictif (extrait) :
+
+```text
+- [génération 1] Perpétue Tamarelle : père inconnu. Chercher : naissance ou mariage de cette personne.
+- [génération 2] Anatole Vireloup : lien avec père non prouvé (Fulgence Vireloup). Chercher : un acte qui nomme les deux.
+```
+
+## Aiguiller l'IA sur les recherches
+
+```mermaid
+flowchart LR
+  A[Lister les trous] --> B[Une question précise par agent]
+  B --> C[Rapport + captures entières]
+  C --> D{Pièce lue<br>et concordante ?}
+  D -- oui --> E[Dans l'arbre, avec la source]
+  D -- non --> F[Noté au journal]
+  E --> A
+  F --> B
+```
+
+1. **Celui qui cherche n'est pas celui qui valide.**
+2. **Une question précise**, avec ce qu'on sait, les variantes, où chercher et quand s'arrêter.
+3. **Pas de capture, pas de preuve.**
+4. **Relire les chiffres et les noms** : c'est là que les agents se trompent.
+5. **Prouver chaque maillon** : des arrière-grands-parents prouvés ne prouvent pas le lien avec vos grands-parents.
+6. **Noter les échecs** pour ne pas les refaire.
+
+La méthode complète, avec le modèle de consigne : [references/orchestration.md](references/orchestration.md).
 
 ## Contenu
 
-- `SKILL.md` : la méthode et les règles de preuve.
-- `references/sources.md` : sites, API et données ouvertes.
-- `scripts/insee.py` : recherche dans les décès INSEE (matchID).
-- `scripts/arbre_html.py` : génère un arbre HTML depuis un JSON (exemple fictif dans `assets/`).
+| Fichier | Rôle |
+| --- | --- |
+| `SKILL.md` | méthode et règles de preuve |
+| `references/sources.md` | sites, API et données ouvertes, avec la date du contrôle |
+| `references/orchestration.md` | répartir le travail entre plusieurs IA |
+| `scripts/insee.py` | décès INSEE (matchID) |
+| `scripts/trous.py` | ce qui manque ou reste à prouver |
+| `scripts/arbre_html.py` | arbre HTML depuis un JSON |
+| `assets/exemple.json` | format des données (fictif) |
 
-## Règles
+## Ce qu'il ne fait pas
 
-Les captchas et les blocages ne sont pas contournés, et les conditions de chaque site sont respectées. Ne publiez pas de données sur des personnes vivantes sans leur accord.
+- Il ne contourne ni captcha ni blocage, et respecte les conditions de chaque site.
+- Il n'invente pas : un trou reste un trou.
+- Il n'envoie aucun courrier à votre place.
+
+## Vie privée
+
+Les personnes marquées `"vivant": true` sont masquées par défaut. Ne publiez ni arbre ni actes concernant des personnes vivantes sans leur accord, et ne mettez pas vos données dans un fork public : gardez-les dans un fichier `*.local.json`, ignoré par git.
+
+## Contribuer
+
+Une source morte, un département à ajouter, une leçon apprise : ouvrez une issue ou une pull request, **sans donnée personnelle réelle**.

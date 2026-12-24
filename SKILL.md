@@ -11,6 +11,8 @@ Fichiers utiles (chemins relatifs au dossier du skill) :
 
 - `references/sources.md` : sites, API et données ouvertes, avec ce qui a été vérifié ou non.
 - `scripts/insee.py` : recherche dans les décès INSEE.
+- `scripts/trous.py` : liste ce qui manque ou reste à prouver.
+- `references/orchestration.md` : à lire avant de déléguer des recherches à d'autres agents ou à un assistant de navigation.
 - `scripts/arbre_html.py` et `assets/exemple.json` : arbre en page HTML autonome.
 
 ## 1. Interroger l'utilisateur
@@ -126,7 +128,11 @@ Avec le connecteur MCP Figma, **charger d'abord son skill `figma-use`** (et `fig
 
 Ces assistants ne sont pas un moyen de passer les protections.
 
-## 8. Vie privée
+## 8. Déléguer les recherches
+
+Lire `references/orchestration.md`. En bref : un agent cherche, un autre vérifie ; une question précise par agent ; aucun fait n'entre dans l'arbre sans que la pièce ait été lue ; chaque maillon d'une lignée se prouve séparément.
+
+## 9. Vie privée
 
 - Personnes vivantes : les inclure seulement avec leur accord ; sinon « personne vivante », sans date ni lieu.
 - Ne pas publier l'arbre, les actes ou des données personnelles (adresses, santé, religion) sans accord explicite. Un dépôt git ou un lien « privé » finit souvent par être partagé.
@@ -143,4 +149,6 @@ Ces assistants ne sont pas un moyen de passer les protections.
 - Les tables décennales font gagner des heures ; vérifier les communes voisines et les anciennes communes fusionnées.
 - Le nom d'une femme dans les actes est en général son nom de naissance.
 - Un âge déclaré peut être faux de plusieurs années : élargir la fourchette.
+- Un recensement ne prouve que le foyer à sa date : un enfant né après n'y figure pas, et la filiation d'un cadet reste à établir.
+- L'épouse peut y porter un prénom d'usage différent de celui de l'acte.
 - Tenir un journal de recherche : question, source consultée, résultat, prochaine étape.
