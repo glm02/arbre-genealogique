@@ -25,7 +25,7 @@ header p,footer{color:#444a55;margin:4px 0}
 .role{font-size:.78rem;color:#4d5461;margin:0 0 2px}
 .pastille{display:inline-block;border-radius:99px;padding:1px 10px;font-size:.78rem;font-weight:600;border:1px solid;margin-top:6px}
 .pastille.prouve{color:#0d5b2c;background:#e6f5ec}
-.pastille.a_confirmer{color:#7a4600;background:#fff3df}
+.pastille.a_confirmer{color:#1d4470;background:#e8eff8}
 .pastille.hypothese{color:#41366f;background:#efecfb;border-style:dashed}
 details{margin-top:8px;font-size:.85rem}
 summary{cursor:pointer}

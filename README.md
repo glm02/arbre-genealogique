@@ -4,12 +4,6 @@
 
 Un skill pour Claude Code qui construit un arbre généalogique **prouvé, source par source** (France, outre-mer compris). Il cherche, lit les actes, dit ce qui est sûr et ce qui ne l'est pas, et sort l'arbre en HTML ou dans Figma.
 
-## L'arbre produit
-
-![Arbre HTML au thème grec, noms inventés](docs/apercu.png)
-
-> Tous les noms, lieux et actes montrés ici sont inventés.
-
 ## Installation
 
 ```bash
