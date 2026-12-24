@@ -1,5 +1,7 @@
 # Skill « arbre-genealogique »
 
+![Aperçu (noms fictifs)](docs/apercu.png)
+
 Skill pour Claude Code : construire un arbre généalogique prouvé, source par source (France, outre-mer compris), avec sortie Figma ou HTML.
 
 ## Installation
