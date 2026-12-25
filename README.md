@@ -66,6 +66,7 @@ python3 scripts/arbre_html.py assets/exemple.json -o arbre.html
 python3 scripts/arbre_html.py assets/exemple.json --theme grec -o arbre.html
 python3 scripts/trous.py assets/exemple.json
 python3 scripts/dossier.py assets/exemple.json -o ma-famille
+python3 scripts/frise.py assets/exemple.json -o frise.html
 python3 scripts/export_gedcom.py assets/exemple.json -o arbre.ged
 ```
 
@@ -103,6 +104,7 @@ La méthode complète, avec le modèle de consigne : [references/orchestration.m
 | `scripts/trous.py` | ce qui manque ou reste à prouver |
 | `scripts/arbre_html.py` | arbre HTML depuis un JSON |
 | `scripts/export_gedcom.py` | export GEDCOM (Gramps et autres logiciels) |
+| `scripts/frise.py` | frise chronologique avec l'Histoire de France |
 | `assets/exemple.json` | format des données (fictif) |
 
 ## Ce qu'il ne fait pas

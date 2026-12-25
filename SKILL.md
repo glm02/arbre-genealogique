@@ -17,6 +17,7 @@ Fichiers utiles (chemins relatifs au dossier du skill) :
 - `scripts/trous.py` : liste ce qui manque ou reste à prouver.
 - `references/orchestration.md` : à lire avant de déléguer des recherches à d'autres agents ou à un assistant de navigation.
 - `scripts/export_gedcom.py` : fichier GEDCOM pour Gramps et les autres logiciels.
+- `scripts/frise.py` : frise chronologique avec les rois, les régimes et les grands événements.
 - `scripts/arbre_html.py` et `assets/exemple.json` : arbre en page HTML autonome.
 
 ## 1. Interroger l'utilisateur
@@ -75,7 +76,8 @@ Le même nom, la même commune et la bonne époque désignent souvent un cousin.
 4. **Fratrie et cousins** : lire les tables sur au moins dix ans avant et après. Deux enfants du même prénom : chercher le décès de l'aîné.
 5. **Une version change** (autres parents, autre année) : tout repasse « à confirmer » jusqu'à la lecture de la pièce. Noter les deux versions.
 6. **Arbres en ligne** : une piste, rangée à part, jamais dans l'arbre.
-7. **Pas d'objectif de nombre** (« trouver 200 ancêtres ») : il pousse aux homonymes. Fixer une question précise par maillon.
+7. **Deux enfants des mêmes parents avec le même prénom** existent : l'âge au décès ou au mariage dit lequel est l'ancêtre.
+8. **Pas d'objectif de nombre** (« trouver 200 ancêtres ») : il pousse aux homonymes. Fixer une question précise par maillon.
 
 `python3 scripts/trous.py arbre.json` signale les âges impossibles ; il ne prouve pas que le reste est juste.
 
@@ -88,6 +90,9 @@ Le même nom, la même commune et la bonne époque désignent souvent un cousin.
 5. Formules : « de père inconnu », « né d'hier », « majeur », « feu Untel » (décédé à la date de l'acte).
 6. Calendrier républicain (1793-1805) : noter la date d'origine et sa conversion.
 7. Lire les mentions marginales, qui renvoient aux actes suivants.
+8. **Initiale douteuse** (S, P, L, s long) : chercher le même nom ailleurs sur la page ou dans le registre avant de lancer une recherche sous une orthographe. Un nom mal lu fait chercher pendant des heures une famille qui n'existe pas.
+9. **Lire les témoins** : leur âge, leur commune et leur lien (frère, oncle) prouvent souvent un rattachement qu'aucun autre acte ne donne.
+10. **Relire soi-même** ce qu'un autre agent a transcrit : prénoms, années et noms des mères sont les erreurs les plus fréquentes.
 
 ## 5. Écrire à une mairie
 
@@ -125,6 +130,16 @@ python3 scripts/arbre_html.py arbre.json -o arbre.html   # --theme grec : sobre,
 ```
 
 Format des données : voir `assets/exemple.json` (données fictives). Les personnes marquées `"vivant": true` sont masquées par défaut (`--inclure-vivants` seulement avec leur accord). Vérifier le rendu sur ordinateur et téléphone.
+
+### Frise avec l'Histoire de France
+
+```bash
+python3 scripts/frise.py arbre.json -o frise.html   # ouvrir, puis Imprimer pour un PDF d'une page
+```
+
+### Frères, sœurs et cousins
+
+Les noter dès qu'un acte les montre (témoins, recensements, tables), même hors de la lignée directe, avec leur statut. Les cousins vivants viennent de la famille : lui envoyer une liste courte de questions, ne rien déduire.
 
 ### Dans Figma
 
