@@ -16,6 +16,7 @@ Fichiers utiles (chemins relatifs au dossier du skill) :
 - `scripts/dossier.py` : range la recherche dans un dossier (fiches, faits marquants, journal).
 - `scripts/trous.py` : liste ce qui manque ou reste à prouver.
 - `references/orchestration.md` : à lire avant de déléguer des recherches à d'autres agents ou à un assistant de navigation.
+- `scripts/export_gedcom.py` : fichier GEDCOM pour Gramps et les autres logiciels.
 - `scripts/arbre_html.py` et `assets/exemple.json` : arbre en page HTML autonome.
 
 ## 1. Interroger l'utilisateur
@@ -141,6 +142,7 @@ Dès le début, tout ce qui est trouvé est rangé dans un dossier chez l'utilis
 
 ```bash
 python3 scripts/dossier.py arbre.json -o ma-famille
+python3 scripts/export_gedcom.py arbre.json -o arbre.ged   # Gramps : Arbres familiaux > Importer
 ```
 
 | Élément | Contenu |

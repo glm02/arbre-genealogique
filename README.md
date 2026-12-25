@@ -66,6 +66,7 @@ python3 scripts/arbre_html.py assets/exemple.json -o arbre.html
 python3 scripts/arbre_html.py assets/exemple.json --theme grec -o arbre.html
 python3 scripts/trous.py assets/exemple.json
 python3 scripts/dossier.py assets/exemple.json -o ma-famille
+python3 scripts/export_gedcom.py assets/exemple.json -o arbre.ged
 ```
 
 Sortie de `trous.py` sur l'exemple fictif (extrait) :
@@ -101,6 +102,7 @@ La méthode complète, avec le modèle de consigne : [references/orchestration.m
 | `scripts/dossier.py` | dossier de recherche : fiches, faits marquants, journal |
 | `scripts/trous.py` | ce qui manque ou reste à prouver |
 | `scripts/arbre_html.py` | arbre HTML depuis un JSON |
+| `scripts/export_gedcom.py` | export GEDCOM (Gramps et autres logiciels) |
 | `assets/exemple.json` | format des données (fictif) |
 
 ## Ce qu'il ne fait pas
